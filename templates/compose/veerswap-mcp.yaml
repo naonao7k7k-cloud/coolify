@@ -1,0 +1,21 @@
+# documentation: https://veerswap.com/guides/wrong-network
+# slogan: Read-only multi-chain crypto address and memo validation MCP server.
+# category: developer-tools
+# tags: mcp, crypto, blockchain, validation, developer-tools
+# logo: svgs/veerswap-mcp.png
+# port: 8000
+
+services:
+  veerswap-mcp:
+    image: node:20-alpine
+    command:
+      - sh
+      - -c
+      - npx -y supergateway --stdio 'npx -y @veerswap/mcp-server' --port 8000 --healthEndpoint /healthz --cors
+    environment:
+      - SERVICE_URL_VEERSWAP_MCP_8000
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8000/healthz"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
